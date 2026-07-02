@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPremium - Thực Phẩm Dinh Dưỡng Cao Cấp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        premiumGreen: '#0B4619',
+                        premiumGold: '#D4AF37',
+                        goldHover: '#AA8A1F',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF9F6;
+        }
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0B4619;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="bg-premiumGold text-premiumGreen font-bold py-2 px-4 text-center text-xs sm:text-sm tracking-wider shadow-sm">
+        Bùi Quang Huy - 2516030049
+    </div>
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="serif-font text-2xl font-bold text-premiumGreen tracking-wide">Nutri<span class="text-premiumGold">Premium</span></span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#" class="hover:text-premiumGreen transition">Trang chủ</a>
+                <a href="#products-section" class="hover:text-premiumGreen transition">Sản phẩm</a>
+                <a href="#footer-section" class="hover:text-premiumGreen transition">Liên hệ</a>
+            </nav>
+
+            <button onclick="toggleCart(true)" class="relative p-2 text-gray-700 hover:text-premiumGreen transition focus:outline-none flex items-center space-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 width-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-premiumGold text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full shadow">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="relative bg-premiumGreen text-white py-20 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
+            <span class="text-premiumGold font-semibold tracking-widest uppercase text-sm mb-3">Tinh Hoa Dinh Dưỡng Thiên Nhiên</span>
+            <h1 class="serif-font text-3xl sm:text-4xl lg:text-5xl font-bold max-w-3xl leading-tight mb-4">
+                Nâng Tầm Sức Khỏe, Khơi Nguồn Trường Thọ
+            </h1>
+            <p class="text-gray-300 max-w-xl text-sm sm:text-base mb-6 font-light">
+                Trải nghiệm các dòng sản phẩm sâm thượng hạng, yến sào thiên nhiên và thực phẩm bổ não cao cấp được chọn lọc khắt khe nhất.
+            </p>
+            <a href="#products-section" class="bg-premiumGold hover:bg-goldHover text-premiumGreen font-bold px-8 py-3 rounded-full shadow-lg transition duration-200">
+                Xem Sản Phẩm
+            </a>
+        </div>
+    </section>
+
+    <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-10">
+            <h2 class="serif-font text-2xl sm:text-3xl font-bold text-premiumGreen mb-2">Danh Mục Thượng Phẩm</h2>
+            <div class="w-16 h-1 bg-premiumGold mx-auto rounded-full"></div>
+            <p class="text-gray-500 text-sm mt-2">Danh sách 15 sản phẩm dinh dưỡng cao cấp chăm sóc toàn diện cho gia đình bạn</p>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            </div>
+    </section>
+
+    <div id="cart-sidebar" class="fixed inset-0 z-50 overflow-hidden hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/60 transition-opacity"></div>
+
+            <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-4 sm:pl-10">
+                <div class="pointer-events-auto w-screen max-w-xl bg-white shadow-2xl flex flex-col h-full">
+                    
+                    <div class="px-4 py-5 bg-premiumGreen text-white flex items-center justify-between">
+                        <h2 class="text-lg font-medium serif-font">Chi Tiết Đơn Hàng & Thanh Toán</h2>
+                        <button onclick="toggleCart(false)" class="text-gray-300 hover:text-white p-1">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                        
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-premiumGreen border-b pb-2 mb-3">1. Sản phẩm đã chọn</h3>
+                            <div id="cart-items-container" class="space-y-3">
+                                </div>
+                        </div>
+
+                        <div id="checkout-form-container" class="space-y-4 pt-2">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-premiumGreen border-b pb-2 mb-3">2. Thông tin giao hàng & Quét mã</h3>
+                            
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Họ và tên người nhận *</label>
+                                    <input type="text" id="cust-name" required oninput="updateQRCode()" class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:ring-1 focus:ring-premiumGreen focus:outline-none" placeholder="Ví dụ: Nguyễn Văn A">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Số điện thoại liên hệ *</label>
+                                    <input type="tel" id="cust-phone" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:ring-1 focus:ring-premiumGreen focus:outline-none" placeholder="Ví dụ: 0912345678">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Địa chỉ nhận hàng *</label>
+                                    <input type="text" id="cust-address" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:ring-1 focus:ring-premiumGreen focus:outline-none" placeholder="Số nhà, tên đường, quận/huyện...">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 mb-1">Ghi chú (nếu có)</label>
+                                    <input type="text" id="cust-note" class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:ring-1 focus:ring-premiumGreen focus:outline-none" placeholder="Ví dụ: Giao giờ hành chính">
+                                </div>
+                            </div>
+
+                            <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 mt-4 flex flex-col items-center">
+                                <p class="text-xs font-bold text-premiumGreen mb-3 text-center">QUÉT MÃ QR QUA APP NGÂN HÀNG ĐỂ THANH TOÁN TỰ ĐỘNG</p>
+                                
+                                <div class="bg-white p-2 rounded-lg border border-gray-200 shadow-sm">
+                                    <img id="qr-code-img" src="https://img.vietqr.io/image/mbbank-0862997101-compact.jpg?amount=0&addInfo=DH%20KhachHang&accountName=BUI%20QUANG%20HUY" alt="VietQR" class="w-44 h-44 object-contain">
+                                </div>
+
+                                <div class="w-full text-xs text-gray-700 space-y-1.5 mt-3 pt-2 border-t border-dashed border-amber-200">
+                                    <div class="flex justify-between"><span>Ngân hàng:</span> <span class="font-bold">MB BANK</span></div>
+                                    <div class="flex justify-between"><span>Số tài khoản:</span> <span class="font-bold text-premiumGreen">0862997101</span></div>
+                                    <div class="flex justify-between"><span>Chủ tài khoản:</span> <span class="font-bold uppercase">BUI QUANG HUY</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="border-t border-gray-200 p-4 bg-gray-50 space-y-3">
+                        <div class="flex justify-between text-base font-medium text-gray-900">
+                            <p>Tổng tiền cần thanh toán:</p>
+                            <p id="cart-total-price" class="text-xl font-bold text-red-600">0 đ</p>
+                        </div>
+                        <button onclick="handleOrderConfirm()" class="w-full bg-premiumGreen hover:bg-opacity-95 text-white font-bold py-3 px-4 rounded-xl shadow text-center text-sm tracking-wide transition">
+                            Xác Nhận Đặt Hàng & Hoàn Tất Thanh Toán
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer-section" class="bg-premiumGreen text-gray-300 py-10 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+            <h3 class="serif-font text-lg font-semibold text-premiumGold">NutriPremium - Sức Khỏe Vàng Cho Gia Đình</h3>
+            <p class="text-xs max-w-md mx-auto text-gray-400">Chuyên cung cấp sâm thượng phẩm, tổ yến sào thiên nhiên và thực phẩm chức năng bổ não uy tín, chất lượng.</p>
+            <div class="pt-4 border-t border-emerald-800/60 text-[11px] text-gray-500">&copy; 2026 NutriPremium. Toàn bộ quyền được bảo lưu.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Danh sách chính xác 15 sản phẩm dinh dưỡng như yêu cầu kèm ảnh thật
+        const products = [
+            { id: 1, name: 'Sâm Củ Khô Thượng Hạng Hàn Quốc', desc: 'Hồng sâm 6 năm tuổi sấy khô nguyên củ hảo hạng.', price: 2500000, img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=400' },
+            { id: 2, name: 'Yến Sào Thiên Nhiên Khánh Hòa', desc: 'Tổ yến trắng nguyên chất tinh chế loại 1 rút lông.', price: 4200000, img: 'https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?auto=format&fit=crop&q=80&w=400' },
+            { id: 3, name: 'Viên Uống Bổ Não Ginkgo Premium', desc: 'Tăng tuần hoàn máu não, cải thiện trí nhớ, giảm đau đầu.', price: 850000, img: 'https://images.unsplash.com/photo-1616679911721-eff6eec18fcd?auto=format&fit=crop&q=80&w=400' },
+            { id: 4, name: 'Đông Trùng Hạ Thảo Sấy Thăng Hoa', desc: 'Sợi nấm sinh khối dồi dào dược chất Cordycepin.', price: 1500000, img: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=400' },
+            { id: 5, name: 'Dầu Cá Omega-3 Đậm Đặc Biển Sâu', desc: 'Hỗ trợ sáng mắt, bảo vệ tim mạch, làm giảm mỡ máu.', price: 620000, img: 'https://images.unsplash.com/photo-1543424430-96468cd18612?auto=format&fit=crop&q=80&w=400' },
+            { id: 6, name: 'Tinh Chất Nước Hồng Sâm Hộp Kéo', desc: 'Hộp 30 gói nước ép hồng sâm nguyên chất bồi bổ thể lực.', price: 1250000, img: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&q=80&w=400' },
+            { id: 7, name: 'Cao Đặc Hồng Sâm Linh Chi Cô Đặc', desc: 'Hỗ trợ nâng cao sức đề kháng, thanh lọc giải độc tố.', price: 1950000, img: 'https://images.unsplash.com/photo-1577401230592-279666ad8182?auto=format&fit=crop&q=80&w=400' },
+            { id: 8, name: 'Tổ Yến Chưng Đường Phèn Sẵn', desc: 'Lốc 6 hũ yến chưng tươi nguyên chất vị ngọt thanh dịu.', price: 480000, img: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&q=80&w=400' },
+            { id: 9, name: 'Viên Uống Bổ Mắt Lutein Max', desc: 'Bảo vệ võng mạc, tránh khô mỏi mắt cho người làm việc nhiều.', price: 750000, img: 'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&q=80&w=400' },
+            { id: 10, name: 'Nghệ Nano Curcumin Nguyên Chất', desc: 'Hỗ trợ bảo vệ niêm mạc dạ dày, chống oxy hóa tối ưu.', price: 980000, img: 'https://images.unsplash.com/photo-1611070973770-b1a672610491?auto=format&fit=crop&q=80&w=400' },
+            { id: 11, name: 'Trà Nhân Sâm Thảo Mộc Đương Quy', desc: 'Hương thơm dễ chịu, thư giãn thần kinh, giúp ngủ ngon sâu.', price: 350000, img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=400' },
+            { id: 12, name: 'Tảo Xoắn Spirulina Hộp 2200 Viên', desc: 'Bổ sung chất xơ, vitamin tổng hợp tự nhiên từ đại dương.', price: 580000, img: 'https://images.unsplash.com/photo-1550572017-edd951b55104?auto=format&fit=crop&q=80&w=400' },
+            { id: 13, name: 'Sữa Ong Chúa Tự Nhiên Cao Cấp', desc: 'Hỗ trợ trẻ hóa làn da, điều hòa nội tiết tố phái đẹp.', price: 1100000, img: 'https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&q=80&w=400' },
+            { id: 14, name: 'Nhung Hưu Hương Sơn Lát Sấy khô', desc: 'Bồi bổ gân cốt, tăng cường thể trạng và sinh lực.', price: 3200000, img: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=400' },
+            { id: 15, name: 'Viên Khớp Glucosamine Hỗ Trợ Vận Động', desc: 'Bổ sung chất nhầy dịch khớp giúp đi lại dẻo dai linh hoạt.', price: 890000, img: 'https://images.unsplash.com/photo-1550572017-4f3b21189436?auto=format&fit=crop&q=80&w=400' }
+        ];
+
+        let cart = [];
+
+        function formatVND(amount) {
+            return amount.toLocaleString('vi-VN') + ' đ';
+        }
+
+        // Hiện danh sách 15 sản phẩm ra màn hình chính để khách hàng chọn lựa
+        function displayAllProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition border border-gray-100 flex flex-col justify-between group p-3">
+                    <div class="relative overflow-hidden bg-gray-50 h-44 rounded-lg">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="mt-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-sm sm:text-base line-clamp-1 group-hover:text-premiumGreen transition">${p.name}</h3>
+                            <p class="text-gray-500 text-xs mt-1 line-clamp-2 font-light">${p.desc}</p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-gray-50 flex items-center justify-between">
+                            <span class="text-sm sm:text-base font-bold text-premiumGreen">${formatVND(p.price)}</span>
+                            <button onclick="addToCart(${p.id})" class="bg-premiumGreen hover:bg-opacity-90 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-all">
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const sidebar = document.getElementById('cart-sidebar');
+            if(open) sidebar.classList.remove('hidden');
+            else sidebar.classList.add('hidden');
+        }
+
+        // Cho phép thêm nhiều sản phẩm dồn tổng số tiền thanh toán
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const exist = cart.find(item => item.product.id === productId);
+            if (exist) {
+                exist.quantity += 1;
+            } else {
+                cart.push({ product, quantity: 1 });
+            }
+            updateCartUI();
+            toggleCart(true); // Mở hộp giỏ hàng kèm form thanh toán ra ngay lập tức
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.product.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.product.id !== productId);
+                }
+            }
+            updateCartUI();
+        }
+
+        function removeItem(productId) {
+            cart = cart.filter(i => i.product.id !== productId);
+            updateCartUI();
+        }
+
+        // Đồng bộ giao diện danh sách giỏ hàng + mã QR + giá trị tiền
+        function updateCartUI() {
+            const totalCount = cart.reduce((acc, i) => acc + i.quantity, 0);
+            document.getElementById('cart-badge').innerText = totalCount;
+
+            const container = document.getElementById('cart-items-container');
+            const formSection = document.getElementById('checkout-form-container');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="py-12 flex flex-col items-center justify-center text-gray-400 text-sm">
+                        <p>Giỏ hàng của bạn đang trống.</p>
+                    </div>
+                `;
+                formSection.classList.add('hidden'); // Ẩn phần thanh toán đi khi không có đồ
+            } else {
+                formSection.classList.remove('hidden'); // Hiện phần thanh toán điền mã ngay trong giỏ hàng khi có đồ
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between py-2 border-b border-gray-100 text-xs sm:text-sm">
+                        <div class="flex items-center space-x-3 max-w-[65%]">
+                            <img src="${item.product.img}" alt="${item.product.name}" class="w-10 h-10 object-cover rounded border">
+                            <div class="truncate">
+                                <h4 class="font-bold text-gray-900 truncate">${item.product.name}</h4>
+                                <p class="text-gray-500">${formatVND(item.product.price)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="flex items-center border border-gray-200 rounded bg-white">
+                                <button onclick="changeQty(${item.product.id}, -1)" class="px-1.5 py-0.5 hover:bg-gray-100 font-bold">-</button>
+                                <span class="px-2 font-semibold">${item.quantity}</span>
+                                <button onclick="changeQty(${item.product.id}, 1)" class="px-1.5 py-0.5 hover:bg-gray-100 font-bold">+</button>
+                            </div>
+                            <button onclick="removeItem(${item.product.id})" class="text-red-500 hover:text-red-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const totalPrice = cart.reduce((acc, i) => acc + (i.product.price * i.quantity), 0);
+            document.getElementById('cart-total-price').innerText = formatVND(totalPrice);
+
+            updateQRCode();
+        }
+
+        // Tạo VietQR tự động tính giá trị đơn hàng trong giỏ
+        function updateQRCode() {
+            const totalPrice = cart.reduce((acc, i) => acc + (i.product.price * i.quantity), 0);
+            const nameInput = document.getElementById('cust-name').value.trim();
+            const customerNameClean = nameInput ? nameInput : "KhachHang";
+            const encodedName = encodeURIComponent(customerNameClean);
+            
+            const qrUrl = `https://img.vietqr.io/image/mbbank-0862997101-compact.jpg?amount=${totalPrice}&addInfo=DH%20${encodedName}&accountName=BUI%20QUANG%20HUY`;
+            document.getElementById('qr-code-img').src = qrUrl;
+        }
+
+        // Thực thi chốt đơn mua hàng trực tiếp ngay tại Giỏ hàng bên phải
+        function handleOrderConfirm() {
+            if(cart.length === 0) {
+                alert('Vui lòng chọn ít nhất một sản phẩm vào giỏ hàng trước!');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert('Vui lòng điền đầy đủ các thông tin Giao hàng (Họ tên, SĐT, Địa chỉ) hiển thị trong giỏ hàng nhé!');
+                return;
+            }
+
+            const totalPrice = cart.reduce((acc, i) => acc + (i.product.price * i.quantity), 0);
+
+            alert(`🎉 ĐẶT HÀNG THÀNH CÔNG!\n\nKhách hàng: ${name}\nSố điện thoại: ${phone}\nĐịa chỉ: ${address}\nTổng số tiền: ${formatVND(totalPrice)}\n\nĐơn hàng đã được ghi nhận. Quý khách vui lòng quét mã QR MB Bank đang hiện trên giỏ hàng để hoàn tất thanh toán.`);
+            
+            // Xoá giỏ hàng sau khi chốt đơn
+            cart = [];
+            document.getElementById('cust-name').value = '';
+            document.getElementById('cust-phone').value = '';
+            document.getElementById('cust-address').value = '';
+            document.getElementById('cust-note').value = '';
+            updateCartUI();
+            toggleCart(false);
+        }
+
+        window.onload = function() {
+            displayAllProducts();
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>
